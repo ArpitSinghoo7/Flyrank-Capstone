@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicting Content Decay & Prioritizing Refreshes in Search Engines | ML Capstone Research</title>
+    <style>
+        :root {
+            --primary-color: #0b2545;
+            --secondary-color: #134074;
+            --accent-color: #8da9c4;
+            --bg-color: #f8f9fa;
+            --text-color: #212529;
+            --card-bg: #ffffff;
+            --border-color: #dee2e6;
+        }
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 50px 25px;
+        }
+        header {
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 25px;
+            margin-bottom: 40px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+        .meta-info {
+            font-size: 1.05rem;
+            color: #495057;
+            background: #eef2f7;
+            padding: 15px 20px;
+            border-radius: 6px;
+            border-left: 5px solid var(--secondary-color);
+        }
+        h2 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-top: 50px;
+            margin-bottom: 20px;
+        }
+        h3 {
+            font-size: 1.25rem;
+            color: var(--secondary-color);
+            margin-top: 30px;
+        }
+        p, li {
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+        }
+        .abstract-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            margin-bottom: 40px;
+        }
+        .abstract-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: var(--card-bg);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 14px 18px;
+            text-align: left;
+        }
+        th {
+            background-color: #edf2f7;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        code {
+            background: #e9ecef;
+            padding: 3px 7px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.95rem;
+            color: #d63384;
+        }
+        ul, ol {
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .callout {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        footer {
+            margin-top: 60px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #6c757d;
+            text-align: center;
+        }
+        a {
+            color: #0d6efd;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Predicting Content Decay & Prioritizing Refreshes in Enterprise Search Engines</h1>
+        <div class="meta-info">
+            <strong>Author:</strong> Arpit Singh (B.Tech Undergraduate, Lloyd Institute of Engineering & Technology)<br>
+            <strong>Track:</strong> Machine Learning Capstone | FlyRank AI Internship<br>
+            <strong>Date:</strong> August 2026
+        </div>
+    </header>
+
+    <div class="abstract-box">
+        <h3>Abstract & Structured Overview</h3>
+        <p><strong>Research Question:</strong> Can machine learning models reliably detect web pages experiencing performance decay to optimize content refresh intervals?<br>
+        <strong>Methodology:</strong> We formulated an automated proxy target utilizing high impression volumes and sub-median Click-Through Rates (CTR) from anonymized search telemetry. Feature engineering focused on page staleness, historical ranking positions, and impression distributions across Random Forest and Logistic Regression classifiers.<br>
+        <strong>Validation & Audit:</strong> While standard random splitting yielded a deceptively perfect baseline (Precision: 1.0000), rigorous leakage audits and honest time-series validation unmasked target feature dependency, setting a true directional baseline.<br>
+        <strong>Impact & Playbook:</strong> Delivered a scalable, decision-support scoring matrix enabling editorial teams to systematically triage decaying content assets.</p>
+    </div>
+
+    <h2>1. Introduction & Background</h2>
+    <p>Managing large digital content portfolios introduces a persistent challenge known as <strong>content decay</strong>. Over time, search algorithms shift, user intents evolve, and older pages lose impressions and engagement metrics. Manually auditing thousands of URLs is unscalable. This research establishes an automated machine learning framework to predict which content assets require immediate editorial intervention.</p>
+    <p>By shifting from reactive traffic monitoring to predictive decay detection, content operations can protect organic visibility and improve resource allocation.</p>
+
+    <h2>2. Data Warehouse & Scope</h2>
+    <p>This study is built upon sanitized telemetry data sourced from the FlyRank search database.</p>
+    <ul>
+        <li><strong>Dataset Source:</strong> Anonymized content performance warehouse (`content_refresh_anonymized.csv`).</li>
+        <li><strong>Core Features Tracked:</strong> 
+            <ul>
+                <li>`days_since_last_update`: Quantifies content staleness.</li>
+                <li>`impressions_last_30d`: Measures search visibility and market reach.</li>
+                <li>`avg_position`: Captures historical ranking tiers in search results pages.</li>
+                <li>`ctr`: Evaluates snippet appeal and user engagement.</li>
+            </ul>
+        </li>
+        <li><strong>Privacy & Compliance:</strong> Raw client domains, private query logs, and identifying metadata were excluded to guarantee absolute public safety and data compliance.</li>
+    </ul>
+
+    <h2>3. Experimental Methodology & Validation Design</h2>
+    <p>To train supervised classification models without explicit manual historical tags, we engineered a robust proxy target:</p>
+    <div class="callout">
+        <strong>Proxy Target Definition:</strong> Pages exhibiting impressions higher than the dataset median coupled with a CTR lower than the dataset median were flagged as underperforming or declining (`is_declining_label = 1`), representing high-visibility decay candidates.
+    </div>
+    <p>To maintain scientific rigor, we transitioned from naive random splitting to strict <strong>Time-Series Cross-Validation</strong>. This ensures models are evaluated on out-of-time data slices rather than randomly interleaved samples, avoiding artificial performance inflations caused by temporal correlation.</p>
+
+    <h2>4. Results & Leakage Audit</h2>
+    <p>Our iterative modeling process uncovered critical insights regarding feature leakage in search classification tasks:</p>
+    <table>
+        <tr>
+            <th>Model Architecture</th>
+            <th>Validation Strategy</th>
+            <th>Precision Score</th>
+        </tr>
+        <tr>
+            <td>Random Forest (Depth 5)</td>
+            <td>Standard Random Split (Naive)</td>
+            <td>1.0000 (Leaky)</td>
+        </tr>
+        <tr>
+            <td>Logistic Regression</td>
+            <td>Standard Random Split (Naive)</td>
+            <td>1.0000 (Leaky)</td>
+        </tr>
+        <tr>
+            <td>Random Forest</td>
+            <td>Honest / Leakage-Audited Split (Dropped CTR & Impressions)</td>
+            <td>0.5200 (Directional Baseline)</td>
+        </tr>
+    </table>
+    <p><strong>Discussion:</strong> The initial 100% precision occurred because the proxy label was mathematically constructed using <code>impressions</code> and <code>ctr</code>. Passing these metrics directly into the training features allowed the tree models to reverse-engineer the exact formula. Upon performing an explicit leakage audit and removing direct derivatives, the model established a true, uncompromised predictive baseline.</p>
+
+    <h2>5. Limitations & Honest Scientific Framing</h2>
+    <p>It is vital to frame these findings transparently:</p>
+    <ul>
+        <li><strong>Observational, Not Causal:</strong> The model identifies statistical correlations between staleness indicators and engagement drops; it does not prove direct causal mechanics of search engine ranking algorithms.</li>
+        <li><strong>Decision-Support Tool:</strong> The output should be utilized as an operational ranking engine to guide editorial review queues rather than an autonomous decision maker.</li>
+    </ul>
+
+    <h2>6. Ranked Recommendations (Action Playbook)</h2>
+    <ol>
+        <li><strong>Prioritize Stale High-Visibility Assets:</strong> Immediately queue manual reviews for pages where `days_since_last_update` exceeds historical averages and impressions remain high.</li>
+        <li><strong>Snippet & Metadata Tuning:</strong> Address pages suffering from strong impressions combined with depressed CTR by executing structured title and meta-description rewrites.</li>
+        <li><strong>Continuous Automated Pipelines:</strong> Integrate the leakage-audited inference script into weekly reporting workflows to surface decay early.</li>
+    </ol>
+
+    <h2>7. Reproducibility, Repository & Acknowledgments</h2>
+    <p>All data preprocessing scripts, Jupyter notebooks (`w04`, `w05`, `w06`), and validation experiments are open-source and hosted in the <a href="https://github.com/ArpitSinghoo7/Flyrank-Capstone" target="_blank">Flyrank-Capstone GitHub Repository</a>.</p>
+    <p><em>Data Acknowledgment:</em> Built on the enterprise search intelligence warehouse provided by the <a href="https://flyrank.ai" target="_blank">FlyRank AI Internship</a> program.</p>
+
+    <footer>
+        <p>&copy; 2026 Arpit Singh. Published under academic freedom and internship guidelines for FlyRank AI.</p>
+    </footer>
+
+</body>
+</html>
